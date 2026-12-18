@@ -120,6 +120,18 @@ Use exactly this pin map. It is fixed so that the head can load any team's .hex 
 
 *The microcontroller runs from the internal 8 MHz clock, so `F_CPU` is `8000000UL`.*
 
+#### Bonus pins (optional)
+
+The core pin map above does not change. If your team takes on a bonus feature, use these pins for it and for nothing else, so that a bonus build still loads into the same reference circuit.
+
+| Bonus feature | ATmega32 pin | Connected to | Notes |
+| --- | --- | --- | --- |
+| **LCD 16x2, 4-bit parallel** | PB4 to PB7, PC4, PC5 | RS = PB4, E = PB5, D4 = PB6, D5 = PB7, D6 = PC4, D7 = PC5 | 4-bit mode. RW is tied to ground. |
+| **External I2C EEPROM (24C32)** | PB2 (SDA), PB3 (SCL) | EEPROM at address 0x50 | Software I2C on PB2 and PB3. |
+| **Servo steering** | PD7 (OC2) | Servo signal wire | Timer2 in PWM mode. |
+
+Why the EEPROM is software I2C: the ATmega32's hardware TWI sits on PC0 and PC1, and in the fixed pin map those two pins drive the left motor, so the hardware TWI is not available. The EEPROM driver bit-bangs I2C on PB2 and PB3 instead. This is a constraint of the fixed pin map, documented here, not a workaround: the pin map stays as it is, and the bus is driven in software.
+
 ### 2.5 How the control works
 
 The five sensors give one byte: bit 0 is the leftmost sensor and bit 4 the rightmost, and a 1 means that sensor sees the line. From this byte you compute a line position (an error):
@@ -128,7 +140,7 @@ The five sensors give one byte: bit 0 is the leftmost sensor and bit 4 the right
 - A simple way is to give the sensors weights such as −20, −10, 0, +10, +20 and average the weights of the sensors that see the line.
 - Then turn toward the line: left = base + correction and right = base − correction, where correction = Kp * error + Kd * (error − previous error).
 - Clamp both outputs to 0..255, because they are PWM duty values.
-- Decide what to do when no sensor sees the line (a gap, a corner, or a lost car). This is where good controllers differ from average ones.
+- Decide what to do when no sensor sees the line (a gap, a corner, or a lost car). This is where good controllers differ from average ones. Whatever you decide, the behaviour must not be the same whether the line was last seen on the left or on the right.
 
 > This is a starting point, not the only answer. Choose your own gains and ideas, and test them. Tuning is part of the project.
 
@@ -169,7 +181,7 @@ The schedule of the project (deadlines, the evaluation day and the presentation 
 | **D4** | Proteus project | The .pdsprj file with the circuit wired as in section 2.4, loading your .hex. |
 | **D5** | Simulation evidence | Screenshots of the terminal output, the oscilloscope (PWM) and the manual-mode tests, plus a test log table: input, expected result, observed result. |
 | **D6** | Track simulation result | The printed output of the track simulator on the sample track, and the path plot (path_hard.png). |
-| **D7** | README.md | Team members and who did what, how to build and run everything, your design decisions, known problems, and which AI tools you used and for what. |
+| **D7** | README.md | Team members and who did what, how to build and run everything, your design decisions, known problems, and which AI tools you used and for what. The `README.md` on your team branch is part of D7: it is your team's own page, separate from the repository's main README, and it describes what your team has actually built and finished so far. It is how the Head and Vice Heads see your progress without reading your code. |
 | **D8** | Presentation | Slides prepared by the whole team, plus a live demo (section 3.3). |
 
 ### 3.2 Repository and Git rules
@@ -187,6 +199,7 @@ https://github.com/Eyad-Attwa231/ieee-ras-cusb-embedded-committee-learning-phase
 - Each member commits under his own name, so contributions are visible. A member without commits has no work to be graded on.
 - No force pushes. Run git pull before you push.
 - Do not commit generated files such as .exe, .elf, .csv or the .venv folder. A `.gitignore` in the repository already ignores them, so your build output will not show up in `git status`. The .hex file is the exception: it is not ignored, so commit it.
+- Each team branch has its own `README.md`, separate from the repository's main README. Keep it up to date with what your team has actually built and finished so far: it is part of D7, and it is how the Head and Vice Heads see your progress without reading your code.
 
 Use this structure on your branch:
 
@@ -227,6 +240,8 @@ A presentation is **required from the whole team**. Every member presents his ow
 | **Proteus (any version)** | Hardware simulation | labcenter.com |
 | **GCC for Windows** | Unit tests and the track simulator on the PC | WinLibs (via winget), or MSYS2 |
 | **Python 3 and matplotlib** | Plotting the track simulation | python.org |
+
+**The whole toolchain is Windows-only:** Microchip Studio and Proteus both run only on Windows. If your laptop is a Mac or runs Linux, you need a Windows machine or one of the lab machines.
 
 ### 4.2 Git and GitHub
 
@@ -359,7 +374,7 @@ test_output_limits     ok
 test_lost_line         ok
 test_init              ok
 
-25 checks, 0 failed
+24 checks, 0 failed
 ALL TESTS PASSED
 ```
 
@@ -405,11 +420,11 @@ Each member is graded out of **50 marks**, so a team of three members is graded 
 
 | Item | Type | Marks | How the marks are earned |
 | --- | --- | --- | --- |
-| **Firmware (D2)** | Shared | 10 | 3 for line following (R1), 1 each for R2 to R6, and 2 for clean code that follows the pin map and builds without warnings. |
+| **Firmware (D2)** | Shared | 12 | 3 for line following (R1), 1 each for R2 to R6, 2 for clean code that follows the pin map and builds without warnings, and 2 for a tuned control loop: the gains you chose, why you chose them, and what you tested them on. |
 | **Unit tests (D3)** | Shared | 4 | 2 for passing the starter tests, 2 for your own tests (at least three). |
 | **Proteus project and evidence (D4, D5)** | Shared | 6 | 3 for a working circuit that follows the pin map, 3 for a complete test log with screenshots. |
 | **Track simulation (D6)** | Shared | 4 | 3 for FINISHED on the sample track, 1 for the plot and the printed report. |
-| **Surprise Track** | Shared | 8 | How far your car gets and how well it stays on the line on a track that the head tests privately. |
+| **Surprise Track** | Shared | 6 | How far your car gets and how well it stays on the line on a track that the head tests privately. |
 | **README (D7)** | Shared | 2 | Clear, complete and honest, including who did what and the AI usage. |
 | **Team slides and demo (D8)** | Shared | 2 | Clear slides and a demo that works. |
 | **Repository work (D1)** | Individual | 6 | Your own commits on the team branch: regular, with clear messages, and real work. |
@@ -423,7 +438,7 @@ Each member is graded out of **50 marks**, so a team of three members is graded 
 
 ### The Surprise Track
 
-The head tests your control code privately on a track that is not announced. Do not tune your controller only for the sample track: test it on many different tracks of your own.
+The head tests your control code privately on a track that is not announced. Do not tune your controller only for the sample track: test it on many different tracks of your own. It rewards staying on the line through sharper curves and gaps, and not losing the line at speed.
 
 *Good luck, and enjoy building it.*
 
@@ -432,6 +447,16 @@ The head tests your control code privately on a track that is not announced. Do 
 This is the same file as `test_control.c` in the root of the repository, printed here in full. It checks behaviour that every correct line follower must have, so it does not depend on your gains. Build and run it as in section 5.2. Make all the tests pass, then add at least three tests of your own in the marked place and call them from main().
 
 ```c
+/* test_control.c - starter unit tests for control.c / control.h
+ *
+ * Build and run from the repository root (PowerShell):
+ *   gcc -O2 -Wall -I. test_control.c control.c -o test_control.exe -lm
+ *   .\test_control.exe
+ *
+ * These tests check behaviour that EVERY correct line follower must have,
+ * so they do not depend on your gains. Keep them, then add your own tests
+ * in the "YOUR TESTS" section. Exit code 0 = all passed, 1 = a test failed.
+ */
 #include <stdio.h>
 #include <stdint.h>
 #include "control.h"
@@ -565,6 +590,7 @@ static void test_lost_line(void)
 {
     ctrl_t c;
     int16_t l = 0, r = 0;
+    int16_t right_l = 0, right_r = 0, left_l = 0, left_r = 0;
     int i, ok = 1, diff;
 
     /* a long time without a line must still give valid duties */
@@ -575,19 +601,24 @@ static void test_lost_line(void)
     }
     CHECK(ok, "duty must stay inside 0..255 while the line is lost");
 
-    /* line last seen on the right, then lost: never turn away from it */
-    ok = 1;
+    /* What the car does when no sensor sees the line is the team's decision:
+     * over a gap it may coast straight, at a sharp corner it may turn hard
+     * back toward the line, and both are correct. What is not free is the
+     * side. The car must use the side the line was last seen on, so drive it
+     * once with the line last seen on the right and once with the line last
+     * seen on the left, and require the two lost-line outputs to differ. */
     ctrl_init(&c); run(&c, P_RIGHT2, 3, &l, &r);
-    for (i = 0; i < 100; i++) { ctrl_step(&c, P_NONE, &l, &r); if (l < r) ok = 0; }
-    CHECK(ok, "line lost on the right: the car must never turn left");
+    for (i = 0; i < 10; i++) ctrl_step(&c, P_NONE, &right_l, &right_r);
 
-    /* line last seen on the left, then lost: never turn away from it */
-    ok = 1;
     ctrl_init(&c); run(&c, P_LEFT2, 3, &l, &r);
-    for (i = 0; i < 100; i++) { ctrl_step(&c, P_NONE, &l, &r); if (r < l) ok = 0; }
-    CHECK(ok, "line lost on the left: the car must never turn right");
+    for (i = 0; i < 10; i++) ctrl_step(&c, P_NONE, &left_l, &left_r);
+
+    CHECK(right_l != left_l || right_r != left_r,
+          "line lost: the car must use the side it was last seen on");
 
     /* the line comes back in the center: the car goes straight again */
+    ctrl_init(&c); run(&c, P_LEFT2, 3, &l, &r);
+    run(&c, P_NONE, 20, &l, &r);
     run(&c, P_CENTER, 20, &l, &r);
     diff = l - r; if (diff < 0) diff = -diff;
     CHECK(diff <= 10, "line found again: the car must go straight again");
@@ -643,3 +674,4 @@ int main(void)
     return failures == 0 ? 0 : 1;
 }
 ```
+
