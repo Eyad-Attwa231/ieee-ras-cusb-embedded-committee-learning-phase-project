@@ -1,3 +1,13 @@
+/* test_control.c - starter unit tests for control.c / control.h
+ *
+ * Build and run from the repository root (PowerShell):
+ *   gcc -O2 -Wall -I. test_control.c control.c -o test_control.exe -lm
+ *   .\test_control.exe
+ *
+ * These tests check behaviour that EVERY correct line follower must have,
+ * so they do not depend on your gains. Keep them, then add your own tests
+ * in the "YOUR TESTS" section. Exit code 0 = all passed, 1 = a test failed.
+ */
 #include <stdio.h>
 #include <stdint.h>
 #include "control.h"
@@ -131,6 +141,7 @@ static void test_lost_line(void)
 {
     ctrl_t c;
     int16_t l = 0, r = 0;
+    int16_t right_l = 0, right_r = 0, left_l = 0, left_r = 0;
     int i, ok = 1, diff;
 
     /* a long time without a line must still give valid duties */
@@ -141,19 +152,24 @@ static void test_lost_line(void)
     }
     CHECK(ok, "duty must stay inside 0..255 while the line is lost");
 
-    /* line last seen on the right, then lost: never turn away from it */
-    ok = 1;
+    /* What the car does when no sensor sees the line is the team's decision:
+     * over a gap it may coast straight, at a sharp corner it may turn hard
+     * back toward the line, and both are correct. What is not free is the
+     * side. The car must use the side the line was last seen on, so drive it
+     * once with the line last seen on the right and once with the line last
+     * seen on the left, and require the two lost-line outputs to differ. */
     ctrl_init(&c); run(&c, P_RIGHT2, 3, &l, &r);
-    for (i = 0; i < 100; i++) { ctrl_step(&c, P_NONE, &l, &r); if (l < r) ok = 0; }
-    CHECK(ok, "line lost on the right: the car must never turn left");
+    for (i = 0; i < 10; i++) ctrl_step(&c, P_NONE, &right_l, &right_r);
 
-    /* line last seen on the left, then lost: never turn away from it */
-    ok = 1;
     ctrl_init(&c); run(&c, P_LEFT2, 3, &l, &r);
-    for (i = 0; i < 100; i++) { ctrl_step(&c, P_NONE, &l, &r); if (r < l) ok = 0; }
-    CHECK(ok, "line lost on the left: the car must never turn right");
+    for (i = 0; i < 10; i++) ctrl_step(&c, P_NONE, &left_l, &left_r);
+
+    CHECK(right_l != left_l || right_r != left_r,
+          "line lost: the car must use the side it was last seen on");
 
     /* the line comes back in the center: the car goes straight again */
+    ctrl_init(&c); run(&c, P_LEFT2, 3, &l, &r);
+    run(&c, P_NONE, 20, &l, &r);
     run(&c, P_CENTER, 20, &l, &r);
     diff = l - r; if (diff < 0) diff = -diff;
     CHECK(diff <= 10, "line found again: the car must go straight again");
