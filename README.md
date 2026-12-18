@@ -22,10 +22,10 @@ Each team works on its own branch of this repository. Work only on your team's b
 | Team | Vice head | Code | Branch |
 | --- | --- | --- | --- |
 | Team 1 | Mohammed Yasser | MY | `team-1-vh-my` |
-| Team 2 | Mariam Samy | MM | `team-2-vh-mm` |
+| Team 2 | Mariam Samy | MS | `team-2-vh-ms` |
 | Team 3 | Saja Abu El Magd | SM | `team-3-vh-sm` |
 
-> **Branch names.** The brief's section 3.2 calls the branches `team-01`, `team-02`, `team-03`. The real branch names in this repository are the three in the table above (`team-1-vh-my`, `team-2-vh-mm`, `team-3-vh-sm`). Use these.
+> **Branch names.** The brief's section 3.2 calls the branches `team-01`, `team-02`, `team-03`. The real branch names in this repository are the three in the table above (`team-1-vh-my`, `team-2-vh-ms`, `team-3-vh-sm`). Use these.
 
 ## 3. Objectives
 
@@ -368,7 +368,7 @@ Do not tune only for the sample track. Change the track in `build_track()` insid
 
 ## 15. How to start on your team's branch
 
-Replace the branch name with your team's branch (`team-1-vh-my`, `team-2-vh-mm`, `team-3-vh-sm`). The example uses Team 1:
+Replace the branch name with your team's branch (`team-1-vh-my`, `team-2-vh-ms`, `team-3-vh-sm`). The example uses Team 1:
 
 ```powershell
 git clone https://github.com/Eyad-Attwa231/ieee-ras-cusb-embedded-committee-learning-phase-project.git
