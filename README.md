@@ -19,8 +19,8 @@ The rules, the pin map, the deliverables and the marks all live in the brief:
 | Team 2 | Mariam Samy | MS | `team-2-vh-ms` |
 | Team 3 | Saja Abu El Magd | SM | `team-3-vh-sm` |
 
-The brief writes the branch names as team-01, team-02, team-03. Those are the
-pattern, not the names. Use the three branches above.
+These are the names the brief uses too, in sections 3.2 and 4.2, so use them
+exactly.
 
 If you cloned before Team 2's branch was renamed, your local copy still has the
 old name:
