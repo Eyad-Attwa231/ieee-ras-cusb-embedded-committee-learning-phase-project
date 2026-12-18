@@ -1,6 +1,6 @@
-# Learning Phase Graduation Project — Autonomous Line-Follower Car
+# Learning Phase Graduation Project: Autonomous Line-Follower Car
 
-**IEEE RAS CUSB — Embedded Systems Committee**
+**IEEE RAS CUSB, Embedded Systems Committee**
 Season October 2026 – September 2027
 Prepared by Eyad Mostafa Atwa, Committee's Head
 
