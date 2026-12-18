@@ -57,7 +57,7 @@ pass on the first run, and that is on purpose.** Read the next section.
 | `firmware/` | your team | `main.c`, your Microchip Studio project, and the built `.hex`. |
 | `proteus/` | your team | `LineFollower.pdsprj`. |
 | `evidence/` | your team | Screenshots and your test log. |
-| `README.md` | your team | Your members, who did what, your design decisions, your AI usage. |
+| `README.md` | your team | Your team's own page, separate from this one: your members, who did what, your design decisions, your AI usage, and what you have actually built and finished so far. It is part of D7, and it is how the Head and Vice Heads see your progress without reading your code. |
 
 ## The control code
 
@@ -143,14 +143,33 @@ differ most, and it is where the Surprise Track will find you out.
 `control.c` on main is an indicative example written by the Head: one honest
 first attempt at the whole loop, with the interface already correct and some of
 the logic already right. It contains deliberate mistakes, of the kind you will
-write yourself. As it stands, **17 of the 25 starter checks pass and 8 fail**,
+write yourself. As it stands, **16 of the 24 starter checks pass and 8 fail**,
 and the track simulation derails.
 
 Your job is not to start from a blank file. It is to read this code, find what is
 wrong with it, fix it, and be able to explain every change you make. Passing the
 starter tests is 2 of the 4 marks for D3; the other 2 are your own tests. When all
-25 checks pass, the starter part is done, and that is the point where the real
+24 checks pass, the starter part is done, and that is the point where the real
 work on tuning and on the Surprise Track begins.
+
+## Bonus features (optional)
+
+The brief lists five optional bonus features (section 2.3 of
+[docs/BRIEF.md](docs/BRIEF.md)). They are extra credit, not part of the minimum. If
+your team takes one on, use these pins for it and for nothing else, so that a bonus
+build still loads into the same reference circuit. The core pin map does not change.
+
+| Bonus feature | Pin | Part | Notes |
+| --- | --- | --- | --- |
+| LCD status screen | PB4 to PB7, PC4, PC5 | 16x2 LCD, RS = PB4, E = PB5, D4 = PB6, D5 = PB7, D6 = PC4, D7 = PC5 | 4-bit parallel mode. RW is tied to ground. |
+| External I2C EEPROM run log | PB2 (SDA), PB3 (SCL) | 24C32, address 0x50 | Software I2C on PB2 and PB3. |
+| Servo steering | PD7 (OC2) | Servo signal wire | Timer2 in PWM mode. |
+
+Why the EEPROM is software I2C: the ATmega32's hardware TWI sits on PC0 and PC1, and
+in the fixed pin map those two pins drive the left motor, so the hardware TWI is not
+available. The EEPROM driver bit-bangs I2C on PB2 and PB3 instead. This is a constraint
+of the fixed pin map, documented here, not a workaround: the pin map stays as it is, and
+the bus is driven in software.
 
 ## Build, test and simulate
 
@@ -187,7 +206,9 @@ controller tuned for one track is worth very little on the Surprise Track.
   looks like, **not** something to submit, and not your evidence.
 - **The Surprise Track** is a different track that the Head tests your code on
   privately. It is not in this repository, no team has it, and the expected plot
-  has nothing to do with it. Tune for tracks you have never seen.
+  has nothing to do with it. It rewards staying on the line through sharper
+  curves and gaps, and not losing the line at speed. Tune for tracks you have
+  never seen.
 
 ## Deliverables
 
@@ -197,17 +218,31 @@ Marks are per member: 50, of which 36 are shared with the team and 14 are yours.
 | ID | Deliverable | Marks | Where |
 | --- | --- | --- | --- |
 | D1 | Repository work, your own commits | 6 | individual |
-| D2 | Firmware: R1 to R7, clean code, pin map | 10 | shared |
+| D2 | Firmware: R1 to R7, a tuned control loop, clean code, pin map | 12 | shared |
 | D3 | Unit tests: starter tests plus three of your own | 4 | shared |
 | D4, D5 | Proteus project and the test log with screenshots | 6 | shared |
 | D6 | Track simulation: FINISHED, report and plot | 4 | shared |
 | D7 | Your README | 2 | shared |
-| D8 | Slides and live demo, your part and questions | 2 + 8 | shared + individual |
-| | Surprise Track | 8 | shared |
+| D8 | Presentation: one self-contained HTML file, plus the live demo, your part and questions | 2 + 8 | shared + individual |
+| | Surprise Track | 6 | shared |
+
+**The presentation is one interactive HTML file, not slides.** PowerPoint and
+Google Slides are not allowed. Each team delivers a single self-contained `.html`
+file, opened in a browser, that holds the whole team's slides and the order of the
+live demo. It must run offline: no external URLs, no CDN fonts, and no network
+requests of any kind, so it cannot break on the venue network. Every member still
+presents his own part.
 
 ## Rules
 
 - Work only on your team's branch. No pushes to main and none to another team.
+- Each team branch has its own `README.md`, separate from this one. It is part of
+  D7: keep it up to date with what your team has actually built and finished,
+  because it is how the Head and Vice Heads see your progress without reading
+  your code.
+- The whole toolchain is Windows-only: Microchip Studio and Proteus both run
+  only on Windows. A Mac or Linux laptop needs a Windows machine or a lab
+  machine.
 - Every member commits under his own name. A member with no commits has no work
   to be graded on.
 - Commit often, with clear messages. No force pushes. Pull before you push.
