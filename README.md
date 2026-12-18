@@ -211,7 +211,9 @@ Marks are per member: 50, of which 36 are shared with the team and 14 are yours.
 - Every member commits under his own name. A member with no commits has no work
   to be graded on.
 - Commit often, with clear messages. No force pushes. Pull before you push.
-- Commit the `.hex`. Do not commit `.exe`, `.elf`, `.csv` or `.venv`.
+- Commit the `.hex`. Do not commit `.exe`, `.elf`, `.csv` or `.venv`: the
+  `.gitignore` in the repository already keeps that build output out of git, so
+  do not be surprised when your `Debug/` folder and `.exe` files do not appear.
 - `control.c` and `control.h` must not include `<avr/io.h>` or touch any AVR
   register, so that the same code builds for the chip and for the PC.
 - AI tools are allowed. Write in your README which ones you used and for what,
