@@ -1,0 +1,21 @@
+# Build output (Microchip Studio, gcc, the simulator)
+Debug/
+Release/
+*.exe
+*.elf
+*.o
+*.map
+
+# Track simulator and plot output: regenerate them with sim_hard and plot_hard.py
+*.csv
+
+# Python
+__pycache__/
+.venv/
+
+# Proteus backups and lock files
+*.pdsbak
+*.workspace
+Last Loaded *
+
+# The .hex file is NOT ignored on purpose: it is part of D2, so commit it.
