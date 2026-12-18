@@ -223,8 +223,15 @@ Marks are per member: 50, of which 36 are shared with the team and 14 are yours.
 | D4, D5 | Proteus project and the test log with screenshots | 6 | shared |
 | D6 | Track simulation: FINISHED, report and plot | 4 | shared |
 | D7 | Your README | 2 | shared |
-| D8 | Slides and live demo, your part and questions | 2 + 8 | shared + individual |
+| D8 | Presentation: one self-contained HTML file, plus the live demo, your part and questions | 2 + 8 | shared + individual |
 | | Surprise Track | 6 | shared |
+
+**The presentation is one interactive HTML file, not slides.** PowerPoint and
+Google Slides are not allowed. Each team delivers a single self-contained `.html`
+file, opened in a browser, that holds the whole team's slides and the order of the
+live demo. It must run offline: no external URLs, no CDN fonts, and no network
+requests of any kind, so it cannot break on the venue network. Every member still
+presents his own part.
 
 ## Rules
 
@@ -253,4 +260,3 @@ Marks are per member: 50, of which 36 are shared with the team and 14 are yours.
   setup, the Proteus steps, the test checklist and the grading table.
 - [docs/path_hard_expected.png](docs/path_hard_expected.png): a correct run on the
   sample hard track.
-
