@@ -227,7 +227,13 @@ A presentation is **required from the whole team**. Every member presents his ow
 - A live demo: the Proteus simulation and the track simulation.
 - The problems you met, what you learned, and who did what.
 
-*Make the slides in PowerPoint or Google Slides. Slide count and time per team are announced by the Head and Vice Heads.*
+**The presentation is one interactive HTML file, not slides.** PowerPoint and Google Slides are not allowed. It has to work in front of the jury, so it must meet these conditions:
+
+- One single self-contained `.html` file per team, opened in a browser.
+- It runs offline: no external URLs, no CDN fonts, and no network requests of any kind.
+- The whole team's slides and the order of the live demo are in that one file.
+
+The jury can interact with it, and it cannot break on the venue network. Slide count and time per team are announced by the Head and Vice Heads.
 
 ## 4. Software You Need
 
@@ -674,4 +680,3 @@ int main(void)
     return failures == 0 ? 0 : 1;
 }
 ```
-
