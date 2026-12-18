@@ -263,4 +263,3 @@ presents his own part.
   setup, the Proteus steps, the test checklist and the grading table.
 - [docs/path_hard_expected.png](docs/path_hard_expected.png): a correct run on the
   sample hard track.
-
