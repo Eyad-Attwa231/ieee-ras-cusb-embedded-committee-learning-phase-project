@@ -37,7 +37,7 @@ from; if the two ever disagree, this document wins, so tell the Head.
 | Team 2 | Mariam Samy | MS | `team-2-vh-ms` |
 | Team 3 | Saja Abu El Magd | SM | `team-3-vh-sm` |
 
-Section 3.2 of the brief writes the branch names as team-01, team-02, team-03 and so on. Those are the pattern, not the names. The real branches in this repository are the three in the table above, so use them exactly:
+Use the branch names in the table above exactly. Sections 3.2 and 4.2 of this brief use the same three names:
 
 ```bash
 git checkout team-1-vh-my
@@ -178,7 +178,7 @@ The project repository is on GitHub:
 
 https://github.com/Eyad-Attwa231/ieee-ras-cusb-embedded-committee-learning-phase-project
 
-**Each team will have its own branch**, named team-01, team-02, and so on, and **every member must push his own work** to the team branch. In this repository the branches are `team-1-vh-my`, `team-2-vh-ms` and `team-3-vh-sm`; see [Teams and branches](#teams-and-branches).
+**Each team will have its own branch**, named `team-1-vh-my`, `team-2-vh-ms` and `team-3-vh-sm`, and **every member must push his own work** to the team branch. See [Teams and branches](#teams-and-branches).
 
 **Start here:** on the main branch you will find `control.c` and `control.h`, `test_control.c`, `sim_hard.c` and `plot_hard.py`. Your team branch starts from main, so it already contains them. The `control.c` on main is an indicative example with deliberate mistakes, not a finished solution: your team writes the real one.
 
@@ -186,7 +186,7 @@ https://github.com/Eyad-Attwa231/ieee-ras-cusb-embedded-committee-learning-phase
 - Commit often, with clear messages such as "Add PD control and unit tests". One huge commit at the end is not acceptable.
 - Each member commits under his own name, so contributions are visible. A member without commits has no work to be graded on.
 - No force pushes. Run git pull before you push.
-- Do not commit generated files such as .exe, .elf, .csv or the .venv folder. The .hex file is the exception: commit it.
+- Do not commit generated files such as .exe, .elf, .csv or the .venv folder. A `.gitignore` in the repository already ignores them, so your build output will not show up in `git status`. The .hex file is the exception: it is not ignored, so commit it.
 
 Use this structure on your branch:
 
@@ -200,7 +200,9 @@ evidence/                 screenshots and the test log
 README.md                 and the presentation file, in the root
 ```
 
-Every team branch already has `firmware/`, `proteus/`, `evidence/` and `docs/`, each holding a `.gitkeep`, so the folders are there from your first clone. The main branch also has `docs/path_hard_expected.png`, the plot a correct controller produces on the sample track. It shows what a correct run looks like, and it is not evidence: D6 wants the plot that your own run of `plot_hard.py` writes.
+Every team branch already has `firmware/`, `proteus/`, `evidence/` and `docs/`, each holding a `.gitkeep`, so the folders are there from your first clone.
+
+**What else is on main:** `docs/` holds two reference files. `docs/BRIEF.md` is this brief in Markdown. `docs/path_hard_expected.png` is the plot a correct controller produces on the sample hard track that ships with `sim_hard.c`: it shows what a correct run looks like, it is a reference and not something to submit, and it is not evidence, because D6 wants the plot that your own run of `plot_hard.py` writes. It is not the Surprise Track either: that is a different track, the Head tests on it privately, and it is not in this repository.
 
 ### 3.3 Presentation (whole team)
 
@@ -237,18 +239,18 @@ git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
 
-Daily workflow (replace team-01 with your team's branch):
+Daily workflow (Team 1 is shown; use your team's branch):
 
 ```bash
 git clone <repository-link>
 cd <repository-name>
-git checkout team-01
+git checkout team-1-vh-my
 git pull
 
 # ... work, then save and share it:
 git add .
 git commit -m "Add PD control and unit tests"
-git push origin team-01
+git push origin team-1-vh-my
 ```
 
 ### 4.3 Microchip Studio 7.0
@@ -371,7 +373,7 @@ gcc -O2 -Wall -I. sim_hard.c control.c -o sim_hard.exe -lm
 .venv\Scripts\python.exe plot_hard.py
 ```
 
-It prints a report like this one:
+A correct controller prints a report like this one:
 
 ```text
 progress           : 99 %
