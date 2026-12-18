@@ -25,15 +25,6 @@ The presentation and discussion is on **Monday 1 February 2027**.
 These are the names the brief uses too, in sections 3.2 and 4.2, so use them
 exactly.
 
-If you cloned before Team 2's branch was renamed, your local copy still has the
-old name:
-
-```bash
-git branch -m team-2-vh-mm team-2-vh-ms
-git fetch
-git branch -u origin/team-2-vh-ms
-```
-
 ## Start here
 
 ```bash
