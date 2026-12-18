@@ -116,7 +116,7 @@ Use exactly this pin map. It is fixed so that the head can load any team's .hex 
 | **Right motor speed** | PD4 (OC1B) | L293D ENABLE2 | Timer1 fast PWM, 8-bit. |
 | **Serial link** | PD0 (RXD), PD1 (TXD) | Virtual Terminal | 9600 baud, 8 data bits, no parity, 1 stop bit. |
 
-*The microcontroller runs from the internal 8 MHz clock, so* F_CPU *is* 8000000UL*.*
+*The microcontroller runs from the internal 8 MHz clock, so `F_CPU` is `8000000UL`.*
 
 ### 2.5 How the control works
 
