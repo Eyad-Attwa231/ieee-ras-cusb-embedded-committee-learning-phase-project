@@ -11,6 +11,9 @@ in simulation.
 The rules, the pin map, the deliverables and the marks all live in the brief:
 **[docs/BRIEF.md](docs/BRIEF.md)**. This page is the short version you start from.
 
+**Dates.** Submission on Drive and GitHub is on **Sunday 31 January 2027**.
+The presentation and discussion is on **Monday 1 February 2027**.
+
 ## Teams and branches
 
 | Team | Vice Head | Initials | Branch |
